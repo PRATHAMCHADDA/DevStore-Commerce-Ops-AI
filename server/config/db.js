@@ -3,10 +3,12 @@ import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { createRequire } from 'module';
 import fs from 'fs';
 
 dotenv.config();
 
+const require = createRequire(import.meta.url);
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const DATA_DIR = process.env.VERCEL
@@ -22,8 +24,8 @@ export const dbStatus = {
   sql: 'local'
 };
 
-// 1. Initialize Sequelize (SQL database)
-let sequelize;
+// 1. Initialize Sequelize (SQL database) with safe serverless fallback
+let sequelize = null;
 
 if (process.env.DB_DIALECT === 'mysql' && process.env.DB_NAME && process.env.DB_USER) {
   console.log('Attempting MySQL Cloud Connection...');
@@ -45,16 +47,27 @@ if (process.env.DB_DIALECT === 'mysql' && process.env.DB_NAME && process.env.DB_
     }
   );
 } else {
-  console.log('MySQL configuration empty or incomplete. Booting SQLite local DB...');
-  sequelize = new Sequelize({
-    dialect: 'sqlite',
-    storage: path.join(DATA_DIR, 'devstore.sqlite'),
-    logging: false
-  });
+  try {
+    // Check that native sqlite3 addon is actually loadable before instantiating Sequelize
+    require('sqlite3');
+    sequelize = new Sequelize({
+      dialect: 'sqlite',
+      storage: path.join(DATA_DIR, 'devstore.sqlite'),
+      logging: false
+    });
+  } catch (err) {
+    console.warn('⚠️ Native sqlite3 unavailable in this runtime. Using JSON SQL fallback:', err.message);
+    sequelize = null;
+    dbStatus.sql = 'json-fallback';
+  }
 }
 
-// Helper to authenticate Sequelize
 const connectSQL = async () => {
+  if (!sequelize) {
+    dbStatus.sql = 'json-fallback';
+    return;
+  }
+
   try {
     await sequelize.authenticate();
     if (sequelize.options.dialect === 'mysql') {
@@ -65,19 +78,9 @@ const connectSQL = async () => {
       console.log('✅ SQLite Local Database (devstore.sqlite) Initialized.');
     }
   } catch (error) {
-    if (sequelize.options.dialect === 'mysql') {
-      console.error('❌ MySQL Connection failed! Falling back to SQLite local database...', error.message);
-      sequelize = new Sequelize({
-        dialect: 'sqlite',
-        storage: path.join(DATA_DIR, 'devstore.sqlite'),
-        logging: false
-      });
-      await sequelize.authenticate();
-      dbStatus.sql = 'local';
-      console.log('✅ SQLite Fallback Database (devstore.sqlite) Initialized.');
-    } else {
-      console.error('❌ Local SQLite DB initialization error:', error);
-    }
+    console.warn('⚠️ SQL connection failed, continuing with JSON storage:', error.message);
+    sequelize = null;
+    dbStatus.sql = 'json-fallback';
   }
 };
 
@@ -92,7 +95,7 @@ const connectMongo = async () => {
   try {
     mongoose.set('strictQuery', true);
     await mongoose.connect(process.env.MONGO_URI, {
-      serverSelectionTimeoutMS: 5000 // fail fast if not reachable
+      serverSelectionTimeoutMS: 5000
     });
     dbStatus.mongo = 'production';
     console.log('✅ MongoDB Cloud Connected successfully.');
