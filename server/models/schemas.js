@@ -7,7 +7,7 @@ export const UserSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true, index: true },
   phone: { type: String },
   password: { type: String, required: true },
-  role: { type: String, enum: ['customer', 'admin'], default: 'customer' },
+  role: { type: String, enum: ['customer', 'user', 'admin', 'manager', 'analyst'], default: 'analyst' },
   verified: { type: Boolean, default: false },
   otp: { type: String },
   otpExpiry: { type: Date },
@@ -38,6 +38,7 @@ export const BrandSchema = new mongoose.Schema({
 
 // 4. Product Schema
 export const ProductSchema = new mongoose.Schema({
+  sku: { type: String, unique: true, index: true },
   name: { type: String, required: true },
   slug: { type: String, unique: true },
   description: { type: String, required: true },
@@ -47,6 +48,8 @@ export const ProductSchema = new mongoose.Schema({
   category: { type: String, required: true, index: true },
   brand: { type: String, required: true, index: true },
   stock: { type: Number, default: 0 },
+  sold: { type: Number, default: 0 },
+  revenue: { type: Number, default: 0 },
   ratings: { type: Number, default: 0 },
   reviewsCount: { type: Number, default: 0 },
   isFeatured: { type: Boolean, default: false },
@@ -173,4 +176,22 @@ export const RefreshTokenSchema = new mongoose.Schema({
   userId: { type: String, required: true },
   token: { type: String, required: true, unique: true },
   expiresAt: { type: Date, required: true }
+}, { timestamps: true });
+
+// 13. AI Agent Schema
+export const AgentSchema = new mongoose.Schema({
+  agentId: { type: String, required: true, unique: true },
+  name: { type: String, required: true },
+  apiKey: { type: String, required: true, unique: true },
+  role: { type: String, enum: ['agent_operator', 'agent_viewer'], default: 'agent_viewer' },
+  permissions: [{ type: String }],
+  active: { type: Boolean, default: true }
+}, { timestamps: true });
+
+// 14. Brand Config Schema
+export const BrandConfigSchema = new mongoose.Schema({
+  brandName: { type: String, required: true },
+  storeUrl: { type: String, default: 'https://www.nike.com' },
+  lowStockThreshold: { type: Number, default: 15 },
+  catalogSource: { type: String, default: 'seed' }
 }, { timestamps: true });

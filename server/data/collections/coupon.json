@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "_id": "99bff0d2-51be-49ff-9be1-1bb2d0e56cb1",
+    "createdAt": "2026-08-24T05:31:56.538Z",
+    "updatedAt": "2026-08-24T05:31:56.538Z",
+    "code": "HEAR50",
+    "discountType": "percentage",
+    "discountValue": 50,
+    "minPurchase": 500,
+    "expiryDate": "2026-09-24T00:00:00.000Z",
+    "usageLimit": 1,
+    "usageCount": 0,
+    "active": true
+  }
+]

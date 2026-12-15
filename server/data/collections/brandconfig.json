@@ -1,0 +1,11 @@
+[
+  {
+    "_id": "f625b961-d775-451d-9092-b33cc61aa008",
+    "createdAt": "2026-12-15T15:17:59.689Z",
+    "updatedAt": "2026-12-15T15:18:34.618Z",
+    "brandName": "Nike D2C",
+    "storeUrl": "https://www.nike.com",
+    "lowStockThreshold": 15,
+    "catalogSource": "sample_inventory.xlsx"
+  }
+]

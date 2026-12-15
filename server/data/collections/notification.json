@@ -907,5 +907,50 @@
     "title": "Welcome to DevStore!",
     "message": "Thank you for signing up. Your account is active.",
     "type": "system"
+  },
+  {
+    "_id": "e1ee084a-170b-44ec-9359-c40a543d0ba1",
+    "createdAt": "2026-08-24T05:36:38.957Z",
+    "updatedAt": "2026-08-24T05:36:38.957Z",
+    "userId": "4939f0ce-f3d5-4a51-97bb-1e72a6769692",
+    "title": "Welcome to DevStore!",
+    "message": "Thank you for signing up. Your account is active.",
+    "type": "system"
+  },
+  {
+    "_id": "3f102b79-354d-41a9-baa8-950653829b8c",
+    "createdAt": "2026-08-24T05:39:02.995Z",
+    "updatedAt": "2026-08-24T05:39:02.995Z",
+    "userId": "admin-super-id-001",
+    "title": "Order Placed Successfully!",
+    "message": "Your order #DEV-703706 of $3215.4 was confirmed. We are packaging it now.",
+    "type": "order"
+  },
+  {
+    "_id": "daf147a1-a860-465d-b28a-c0cfb6f0e59e",
+    "createdAt": "2026-08-24T05:39:03.019Z",
+    "updatedAt": "2026-08-24T05:39:03.019Z",
+    "userId": "admin",
+    "title": "New Order Received",
+    "message": "Order #DEV-703706 has been placed by user for $3215.4.",
+    "type": "order"
+  },
+  {
+    "_id": "9f6ac938-c1dd-4ac7-9b50-e15ce94acc45",
+    "createdAt": "2026-08-24T07:27:55.897Z",
+    "updatedAt": "2026-08-24T07:27:55.897Z",
+    "userId": "4939f0ce-f3d5-4a51-97bb-1e72a6769692",
+    "title": "Order Placed Successfully!",
+    "message": "Your order #DEV-229704 of $1469.7 was confirmed. We are packaging it now.",
+    "type": "order"
+  },
+  {
+    "_id": "b7813f21-89bb-4fc4-9acb-b994f66921f5",
+    "createdAt": "2026-08-24T07:27:55.925Z",
+    "updatedAt": "2026-08-24T07:27:55.925Z",
+    "userId": "admin",
+    "title": "New Order Received",
+    "message": "Order #DEV-229704 has been placed by user for $1469.7.",
+    "type": "order"
   }
 ]

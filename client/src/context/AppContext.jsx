@@ -21,10 +21,10 @@ export const AppProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
 
-  // --- Theme State ---
+  // --- Theme State (default to sleek #0F172A dark-slate theme) ---
   const [darkMode, setDarkMode] = useState(() => {
     const saved = localStorage.getItem('darkMode');
-    return saved === 'true' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    return saved !== null ? saved === 'true' : true;
   });
 
   // --- Cart & Wishlist States ---
@@ -56,8 +56,6 @@ export const AppProvider = ({ children }) => {
       const userData = res.data?.user || res.data;
       if (userData && (userData._id || userData.id || userData.email)) {
         setUser(userData);
-        loadCart();
-        loadWishlist();
       }
     } catch (err) {
       try {
@@ -65,8 +63,6 @@ export const AppProvider = ({ children }) => {
         const userData = res.data?.user || res.data;
         if (userData && (userData._id || userData.id || userData.email)) {
           setUser(userData);
-          loadCart();
-          loadWishlist();
         } else {
           setUser(null);
         }
@@ -253,9 +249,6 @@ export const AppProvider = ({ children }) => {
       const userData = res.data?.user || res.data;
       setUser(userData);
       showToast(res.data?.message || 'Welcome back!');
-      // Load user cart and wishlist
-      loadCart();
-      loadWishlist();
       return { success: true, user: userData };
     } catch (err) {
       setUser(null);

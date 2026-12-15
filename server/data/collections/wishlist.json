@@ -58,5 +58,12 @@
     "updatedAt": "2026-08-23T06:28:57.920Z",
     "userId": "22b12cd5-0a01-44c8-b59c-13db08acd75f",
     "products": []
+  },
+  {
+    "_id": "5bc7400f-a76e-46dc-9295-39bf07aa9f16",
+    "createdAt": "2026-08-24T05:36:45.732Z",
+    "updatedAt": "2026-08-24T05:36:45.732Z",
+    "userId": "4939f0ce-f3d5-4a51-97bb-1e72a6769692",
+    "products": []
   }
 ]

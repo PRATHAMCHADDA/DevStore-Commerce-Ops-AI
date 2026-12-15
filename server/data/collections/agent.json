@@ -1,0 +1,30 @@
+[
+  {
+    "_id": "5d615d8d-5474-4c54-a946-e0b27d8c6aa6",
+    "createdAt": "2026-12-15T15:17:59.683Z",
+    "updatedAt": "2026-12-15T15:17:59.683Z",
+    "agentId": "agent-inventory-bot",
+    "name": "Inventory Operator Bot",
+    "apiKey": "devstore_agent_key_2026",
+    "role": "agent_operator",
+    "permissions": [
+      "read",
+      "write",
+      "prompt_execute"
+    ],
+    "active": true
+  },
+  {
+    "_id": "8a62d1e1-7c0c-432a-ba92-b73d5b5c67a2",
+    "createdAt": "2026-12-15T15:17:59.689Z",
+    "updatedAt": "2026-12-15T15:17:59.689Z",
+    "agentId": "agent-auditor-bot",
+    "name": "Inventory Auditor Bot",
+    "apiKey": "devstore_readonly_key_2026",
+    "role": "agent_viewer",
+    "permissions": [
+      "read"
+    ],
+    "active": true
+  }
+]

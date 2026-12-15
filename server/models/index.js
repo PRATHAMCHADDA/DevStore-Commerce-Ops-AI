@@ -13,7 +13,9 @@ import {
   ReviewSchema,
   NotificationSchema,
   OrderSchema,
-  RefreshTokenSchema
+  RefreshTokenSchema,
+  AgentSchema,
+  BrandConfigSchema
 } from './schemas.js';
 
 // Factory loader to dynamically route schema operations
@@ -38,6 +40,8 @@ export const Review = getModel('Review', ReviewSchema);
 export const Notification = getModel('Notification', NotificationSchema);
 export const Order = getModel('Order', OrderSchema);
 export const RefreshToken = getModel('RefreshToken', RefreshTokenSchema);
+export const Agent = getModel('Agent', AgentSchema);
+export const BrandConfig = getModel('BrandConfig', BrandConfigSchema);
 
 // SQL exports
 export { Payment, Transaction, Analytics, Revenue, Report, Log, Invoice, syncSQLModels } from './sqlModels.js';

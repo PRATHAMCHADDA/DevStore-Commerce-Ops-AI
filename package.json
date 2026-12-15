@@ -1,6 +1,7 @@
 {
   "name": "devstore-monorepo",
   "version": "1.0.0",
+  "type": "module",
   "description": "DevStore E-Commerce Full Stack Monorepo",
   "scripts": {
     "install-all": "npm install && npm install --prefix server && npm install --prefix client --legacy-peer-deps",

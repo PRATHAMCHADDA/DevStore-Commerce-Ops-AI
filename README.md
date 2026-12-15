@@ -1,185 +1,111 @@
-# 🛒 DevStore — Production-Ready Full Stack E-Commerce
+# DevStore — Agentic D2C E-Commerce Admin & Inventory Management System
 
-A premium, full-stack e-commerce platform built with **React + Vite**, **Express.js**, **JWT Auth**, and a **dual-mode database** (MongoDB/MySQL in production, SQLite/JSON files as fallback so it runs locally with zero setup).
+An **Admin-Only D2C Inventory Control Plane** (seeded with a **Nike D2C** catalog) combining Human RBAC, Excel/CSV workflows, an AI Command & Prompt Studio, an Agentic JSON API layer, and a standalone 5-tool **Model Context Protocol (MCP)** server — all running **zero-setup** locally via `jsonDb.js` and SQLite.
 
 ---
 
-## 🚀 Quick Start
+## Tech Stack
+- **Backend (`server/`):** Node.js, Express, `jsonDb.js` (JSON collection persistence), SQLite (Sequelize analytics), JWT + `bcryptjs`, `xlsx`, `multer`
+- **Frontend (`client/`):** React 19, Vite, Tailwind CSS (`#0F172A` dark slate), Recharts, Lucide Icons, Axios
+- **MCP Server (`mcp-server/`):** `@modelcontextprotocol/sdk` (Stdio transport), Axios
+- **Docs & Automation:** [`docs/architecture.md`](docs/architecture.md), [`docs/auth-rbac.md`](docs/auth-rbac.md), [`docs/setup-prompt.md`](docs/setup-prompt.md), [`scripts/setup-brand.js`](scripts/setup-brand.js)
 
-### Prerequisites
-- Node.js v18+
-- npm v9+
+---
 
-### Install All Dependencies
+## Step-by-Step Local Setup
+
+### 1. Install Dependencies
 ```bash
+# Root monorepo + server + client
 npm run install-all
+
+# MCP server
+npm install --prefix mcp-server
 ```
 
-### Run Development Servers (Frontend + Backend concurrently)
+### 2. Run Backend & Frontend Together (Zero-Config)
 ```bash
 npm run dev
 ```
+- **Admin UI:** `http://localhost:5173` (root `/` redirects directly to `/login`, or `/admin` when authenticated)
+- **Backend API:** `http://localhost:5000`
 
-| Service   | URL                        |
-|-----------|---------------------------|
-| Frontend  | http://localhost:5173      |
-| Backend   | http://localhost:5000      |
-| API Root  | http://localhost:5000/api  |
-
----
-
-## 🔐 Environment Variables
-
-Create `server/.env` (already pre-configured for local dev):
-
-```env
-PORT=5000
-NODE_ENV=development
-CLIENT_URL=http://localhost:5173
-
-# JWT Secrets (change in production)
-JWT_ACCESS_SECRET=devstore_access_secret_dev
-JWT_REFRESH_SECRET=devstore_refresh_secret_dev
-JWT_ACCESS_EXPIRES=15m
-JWT_REFRESH_EXPIRES=7d
-
-# MongoDB (optional — falls back to local JSON if not set)
-MONGODB_URI=
-
-# MySQL (optional — falls back to SQLite if not set)
-MYSQL_HOST=localhost
-MYSQL_PORT=3306
-MYSQL_USER=root
-MYSQL_PASSWORD=
-MYSQL_DATABASE=devstore
-
-# Payment Gateway Keys (sandbox mode if not set)
-STRIPE_SECRET_KEY=
-STRIPE_PUBLISHABLE_KEY=
-PAYPAL_CLIENT_ID=
-RAZORPAY_KEY_ID=
-RAZORPAY_KEY_SECRET=
-```
-
----
-
-## 📁 Project Structure
-
-```
-project-bee/
-├── client/                  # React + Vite frontend
-│   ├── src/
-│   │   ├── context/         # AppContext (auth, cart, wishlist, toast)
-│   │   ├── components/      # Navbar, Footer
-│   │   └── pages/           # Home, Shop, ProductDetails, Cart,
-│   │                        # Checkout, Dashboard, AdminPanel,
-│   │                        # Login, Register, ForgotPassword, ResetPassword
-│   └── vite.config.js       # Dev proxy → backend :5000
-│
-├── server/                  # Express.js backend
-│   ├── config/              # db.js (dual-mode), seed.js
-│   ├── controllers/         # auth, product, cart, wishlist, order,
-│   │                        # payment, coupon, review, admin, analytics
-│   ├── middleware/          # auth.js (requireAuth, requireAdmin, optionalAuth)
-│   │                        # upload.js (multer)
-│   ├── models/              # JSON/Mongoose models + Sequelize SQL models
-│   ├── routes/              # All API route files
-│   ├── services/            # paymentService.js, invoiceService.js (pdfkit)
-│   ├── utils/               # jsonDb.js, jwt.js
-│   └── index.js             # Server entry point
-│
-└── package.json             # Root workspace scripts
-```
-
----
-
-## 🎯 Features
-
-### 🛍️ Shopping
-- Dynamic product catalog with search, category, brand, price & rating filters
-- Quick-view modals with glassmorphism design
-- AI-powered product recommendations from browse history
-- Real-time autocomplete search suggestions
-- Today's Deals with live countdown timer
-
-### 🔐 Authentication
-- JWT access + refresh token pair with HTTP-only cookies
-- Silent token refresh interceptors
-- OTP email verification on signup
-- Password reset flow via token
-- Google & GitHub OAuth simulation
-
-### 🛒 Cart & Checkout
-- Persistent cart with stock validation
-- Coupon code application with backend validation
-- Multi-step checkout: Address → Payment → Confirm
-- Payment methods: Credit Card, Cash on Delivery, PayPal, Razorpay
-- Automatic PDF invoice generation (pdfkit)
-
-### 📦 Orders
-- Full order history with status tracking
-- Order cancellation (processing stage only)
-- 30-day return request system
-- PDF invoice download
-
-### 👤 User Dashboard
-- Profile management
-- Order history with status indicators
-- Wishlist management
-- Saved addresses CRUD
-- Real-time notifications
-
-### 🔧 Admin Panel
-- Revenue analytics with Recharts bar charts
-- Product CRUD with image URL support
-- Order status management
-- User role management (promote/demote admin)
-- Coupon creation and management
-- Low stock alerts
-
-### 🗄️ Database Architecture
-- **Production**: MongoDB (JSON models) + MySQL (Sequelize for payments/analytics)
-- **Development**: JSON file collections + SQLite — zero setup required!
-
----
-
-## 🧪 Test Credentials
-
-After first run, the seeder creates demo products. Register an account normally, then:
-
-**Admin Promotion (via API):**
+### 3. Run Standalone MCP Server
 ```bash
-# POST /api/admin/users/:id/role with { "role": "admin" }
-# Or update directly in server/data/User.json
+npm start --prefix mcp-server
 ```
+Or point your MCP client to [`mcp-server/mcp.json`](mcp-server/mcp.json).
 
-**Test Card (sandbox):**
-```
-Number: 4242 4242 4242 4242
-Expiry: 12/27
-CVC: 123
+### 4. Automated Brand Setup CLI (Optional)
+```bash
+node scripts/setup-brand.js --brand "Nike D2C" --url "https://www.nike.com" --file "./sample-data/sample_inventory.xlsx"
 ```
 
 ---
 
-## 📚 API Reference
+## Test Credentials Table
 
-| Method | Endpoint                   | Description              | Auth |
-|--------|---------------------------|--------------------------|------|
-| GET    | /api/products             | List + filter products   | ❌   |
-| GET    | /api/products/:slug       | Product details + reviews| ❌   |
-| GET    | /api/products/featured    | Featured products        | ❌   |
-| GET    | /api/products/deals       | Flash deals              | ❌   |
-| POST   | /api/auth/register        | User registration        | ❌   |
-| POST   | /api/auth/login           | User login               | ❌   |
-| GET    | /api/cart                 | Get user cart            | ✅   |
-| POST   | /api/cart/add             | Add to cart              | ✅   |
-| POST   | /api/orders               | Place order              | ✅   |
-| GET    | /api/orders               | Order history            | ✅   |
-| GET    | /api/admin/stats          | Dashboard analytics      | 🔑   |
+### Human RBAC Accounts (`/login`)
+| Role | Email | Password | Permissions |
+| :--- | :--- | :--- | :--- |
+| **`admin`** | `admin@devstore.com` | `Admin@123` | Full CRUD, user/agent management, Excel import/export, Prompt CRUD, Brand Setup |
+| **`manager`** | `manager@devstore.com` | `Manager@123` | Inventory & stock updates, Excel import/export, Prompt inventory commands |
+| **`analyst`** | `analyst@devstore.com` | `Analyst@123` | Read-only inventory/sales access, Excel download, Prompt dashboards (`403` on writes) |
 
-*(🔑 = Admin only)*
+### AI Agent Accounts (`/api/agent/...` & `/agent-portal`)
+| Agent ID | API Key (`x-agent-api-key`) | Role | Permissions |
+| :--- | :--- | :--- | :--- |
+| `agent-inventory-bot` | `devstore_agent_key_2026` | `agent_operator` | Read catalog/inventory/sales + write stock/prices/products + Prompt execute |
+| `agent-auditor-bot` | `devstore_readonly_key_2026` | `agent_viewer` | Read-only JSON endpoints (`403 Forbidden` on write requests) |
 
 ---
 
-Built with ❤️ for the DevStore Project.
+## Example AI Prompt Studio Commands (`POST /api/prompt/execute`)
+
+| Category | Example Prompt |
+| :--- | :--- |
+| **Create** | `Add product Nike Air Zoom Pegasus price 140 stock 30 category Footwear` |
+| **Read** | `Show low stock items under 15` |
+| **Update** | `Update stock of Nike Air Max 270 to 60` or `Set price of Tech Fleece Hoodie to 110` |
+| **Delete** | `Delete product Nike Air Max 270` |
+| **Prompt Upload** | `Upload inventory` (opens upload modal) or `Load sample inventory excel` (imports `sample-data/sample_inventory.xlsx`) |
+| **Prompt Download** | `Export inventory to excel` or `Download sales report` |
+| **Dashboards** | `Generate sales and inventory dashboard` / `Show revenue by category` / `Show low stock alert chart` |
+
+---
+
+## Sample `curl` Commands for Agentic JSON API
+
+### 1. Discover Agent Manifest
+```bash
+curl -s http://localhost:5000/api/agent/manifest
+```
+
+### 2. Agent Login (Scoped JWT)
+```bash
+curl -s -X POST http://localhost:5000/api/agent/login \
+  -H "Content-Type: application/json" \
+  -d '{"agentId":"agent-inventory-bot","apiKey":"devstore_agent_key_2026"}'
+```
+
+### 3. Read Structured Catalog (`x-agent-api-key`)
+```bash
+curl -s http://localhost:5000/api/agent/catalog \
+  -H "x-agent-api-key: devstore_agent_key_2026"
+```
+
+### 4. Update Inventory Stock (`agent_operator` -> `200 OK`)
+```bash
+curl -s -X POST http://localhost:5000/api/agent/inventory/update \
+  -H "Content-Type: application/json" \
+  -H "x-agent-api-key: devstore_agent_key_2026" \
+  -d '{"sku":"NK-FTW-270","stock":60}'
+```
+
+### 5. Verify Read-Only Agent Enforcement (`agent_viewer` -> `403 Forbidden`)
+```bash
+curl -i -X POST http://localhost:5000/api/agent/inventory/update \
+  -H "Content-Type: application/json" \
+  -H "x-agent-api-key: devstore_readonly_key_2026" \
+  -d '{"sku":"NK-FTW-270","stock":99}'
+```

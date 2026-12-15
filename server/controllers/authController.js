@@ -44,8 +44,12 @@ export const register = async (req, res, next) => {
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
     const otpExpiry = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
 
-    // Determine initial role
-    const assignedRole = (role === 'admin' || cleanEmail.includes('admin')) ? 'admin' : (role || 'user');
+    // Determine initial role (preserve explicit RBAC roles)
+    const allowedRoles = ['admin', 'manager', 'analyst', 'user', 'customer'];
+    let assignedRole = allowedRoles.includes(role) ? role : 'user';
+    if (cleanEmail === 'admin@devstore.com') assignedRole = 'admin';
+    else if (cleanEmail === 'manager@devstore.com') assignedRole = 'manager';
+    else if (cleanEmail === 'analyst@devstore.com') assignedRole = 'analyst';
 
     // Create user in jsonDb.js / Mongo
     const newUser = await User.create({
@@ -122,8 +126,11 @@ export const login = async (req, res, next) => {
       return res.status(401).json({ message: 'Invalid email or password.' });
     }
 
-    if (!user.role || (cleanEmail.includes('admin') && user.role !== 'admin')) {
-      user.role = cleanEmail.includes('admin') ? 'admin' : (user.role || 'user');
+    if (!user.role) {
+      if (cleanEmail === 'admin@devstore.com') user.role = 'admin';
+      else if (cleanEmail === 'manager@devstore.com') user.role = 'manager';
+      else if (cleanEmail === 'analyst@devstore.com') user.role = 'analyst';
+      else user.role = 'user';
     }
 
     // Track login history details

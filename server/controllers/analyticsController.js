@@ -3,8 +3,8 @@ import { Op } from 'sequelize';
 
 export const getSalesAnalytics = async (req, res, next) => {
   try {
-    // If request user is not admin, deny
-    if (req.user.role !== 'admin') {
+    // Allow admin, manager, and analyst roles to view sales analytics
+    if (!['admin', 'manager', 'analyst'].includes(req.user.role)) {
       return res.status(403).json({ message: 'Access denied.' });
     }
 

@@ -4,45 +4,47 @@ import { v4 as uuidv4 } from 'uuid';
 export const getDashboardStats = async (req, res, next) => {
   try {
     // 1. Core aggregates
-    const productsCount = await Product.countDocuments();
+    const products = await Product.find();
+    const productsCount = products.length;
     const ordersCount = await Order.countDocuments();
-    const customersCount = await User.countDocuments({ role: 'customer' });
+    const customersCount = await User.countDocuments({ role: { $in: ['customer', 'user', 'analyst', 'manager'] } });
 
-    // 2. Compute sales totals from paid orders
+    // 2. Compute sales totals from paid orders & product revenue metrics
     const orders = await Order.find();
-    const grossRevenue = orders
+    const orderRevenue = orders
       .filter(o => o.paymentStatus === 'paid')
-      .reduce((sum, o) => sum + o.prices.grandTotal, 0);
+      .reduce((sum, o) => sum + (o.prices?.grandTotal || 0), 0);
+    const catalogRevenue = products.reduce((sum, p) => sum + Number(p.revenue ?? (p.price * (p.sold || 0))), 0);
+    const grossRevenue = catalogRevenue > 0 ? catalogRevenue : orderRevenue;
 
     const pendingOrders = orders.filter(o => o.deliveryStatus === 'processing').length;
     const completedOrders = orders.filter(o => o.deliveryStatus === 'delivered').length;
 
-    // 3. Stock Level warning warnings
-    const lowStockThreshold = 10;
+    // 3. Stock Level warning alerts
+    const lowStockThreshold = 15;
     const lowStockAlerts = await Product.countDocuments({ stock: { $lte: lowStockThreshold } });
 
-    // 4. Sales performance logs (by categories)
-    const categoryStats = {};
-    for (const order of orders) {
-      if (order.paymentStatus !== 'paid') continue;
-      for (const item of order.items) {
-        if (!categoryStats[item.productId]) {
-          categoryStats[item.productId] = { name: item.name, quantity: 0, revenue: 0 };
-        }
-        categoryStats[item.productId].quantity += item.quantity;
-        categoryStats[item.productId].revenue += item.price * item.quantity;
-      }
-    }
+    // 4. Sales performance logs (by top products)
+    const topProducts = [...products]
+      .map(p => ({
+        name: p.name,
+        sku: p.sku,
+        quantity: Number(p.sold || 0),
+        revenue: Number(p.revenue ?? (p.price * (p.sold || 0)))
+      }))
+      .sort((a, b) => b.revenue - a.revenue)
+      .slice(0, 5);
 
     res.status(200).json({
       productsCount,
       ordersCount,
       customersCount,
       grossRevenue,
+      orderRevenue,
       pendingOrders,
       completedOrders,
       lowStockAlerts,
-      topProducts: Object.values(categoryStats).sort((a,b) => b.revenue - a.revenue).slice(0, 5)
+      topProducts
     });
   } catch (error) {
     next(error);
@@ -52,32 +54,40 @@ export const getDashboardStats = async (req, res, next) => {
 // --- Product CRUD ---
 export const adminAddProduct = async (req, res, next) => {
   try {
-    const { name, price, description, category, brand, stock, isFeatured } = req.body;
+    const { sku, name, price, description, category, brand, stock, sold, isFeatured } = req.body;
     let images = [];
     
-    if (req.files) {
+    if (req.files && req.files.length > 0) {
       images = req.files.map(file => `/uploads/${file.filename}`);
     } else if (req.body.images) {
       images = Array.isArray(req.body.images) ? req.body.images : [req.body.images];
     }
 
     if (images.length === 0) {
-      images.push('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=800'); // default fallback
+      images.push('https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=800');
     }
 
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+    const parsedPrice = parseFloat(price) || 0;
+    const parsedStock = parseInt(stock) || 0;
+    const parsedSold = parseInt(sold) || 0;
+    const computedSku = (sku && sku.trim()) || `NK-${(category || 'GEN').slice(0, 3).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`;
 
     const product = await Product.create({
+      sku: computedSku,
       name,
       slug,
-      price: parseFloat(price),
-      description,
-      category,
-      brand,
-      stock: parseInt(stock) || 0,
+      price: parsedPrice,
+      discountedPrice: parsedPrice,
+      description: description || `${brand || 'Nike'} ${name} (${category || 'Footwear'})`,
+      category: category || 'Footwear',
+      brand: brand || 'Nike',
+      stock: parsedStock,
+      sold: parsedSold,
+      revenue: parsedPrice * parsedSold,
       images,
       isFeatured: isFeatured === 'true' || isFeatured === true,
-      ratings: 0,
+      ratings: 4.8,
       reviewsCount: 0
     });
 
@@ -90,11 +100,20 @@ export const adminAddProduct = async (req, res, next) => {
 export const adminUpdateProduct = async (req, res, next) => {
   try {
     const { id } = req.params;
+    const existing = await Product.findById(id);
+    if (!existing) {
+      return res.status(404).json({ message: 'Product not found.' });
+    }
     const updateData = { ...req.body };
 
-    if (updateData.price) updateData.price = parseFloat(updateData.price);
-    if (updateData.stock) updateData.stock = parseInt(updateData.stock);
-    if (updateData.isFeatured) updateData.isFeatured = updateData.isFeatured === 'true' || updateData.isFeatured === true;
+    if (updateData.price !== undefined) updateData.price = parseFloat(updateData.price);
+    if (updateData.stock !== undefined) updateData.stock = parseInt(updateData.stock);
+    if (updateData.sold !== undefined) updateData.sold = parseInt(updateData.sold);
+    if (updateData.isFeatured !== undefined) updateData.isFeatured = updateData.isFeatured === 'true' || updateData.isFeatured === true;
+
+    const nextPrice = updateData.price ?? existing.price;
+    const nextSold = updateData.sold ?? (existing.sold || 0);
+    updateData.revenue = nextPrice * nextSold;
 
     if (req.files && req.files.length > 0) {
       updateData.images = req.files.map(file => `/uploads/${file.filename}`);

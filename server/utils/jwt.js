@@ -7,7 +7,22 @@ const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET || 'devstore_default_r
 
 export const generateAccessToken = (user) => {
   return jwt.sign(
-    { id: user._id || user.id, email: user.email, role: user.role },
+    { id: user._id || user.id, email: user.email, role: user.role, type: user.type || 'human' },
+    JWT_ACCESS_SECRET,
+    { expiresIn: '1d' }
+  );
+};
+
+export const generateAgentToken = (agent) => {
+  return jwt.sign(
+    {
+      id: agent._id || agent.agentId,
+      agentId: agent.agentId,
+      name: agent.name,
+      role: agent.role,
+      permissions: agent.permissions || [],
+      type: 'agent'
+    },
     JWT_ACCESS_SECRET,
     { expiresIn: '1d' }
   );

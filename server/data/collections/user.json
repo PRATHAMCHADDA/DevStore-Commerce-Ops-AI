@@ -2,80 +2,139 @@
   {
     "_id": "admin-super-id-001",
     "createdAt": "2026-08-22T18:32:48.114Z",
-    "updatedAt": "2026-08-23T06:37:53.882Z",
+    "updatedAt": "2026-12-15T15:24:50.629Z",
     "name": "Super Admin",
     "username": "admin",
     "email": "admin@devstore.com",
     "phone": "9999999999",
-    "password": "$2a$10$hqE79pi/4gD4xq7FWomdY.DaY2aFU6f.T5LLEaPJQIgCQhtGwjSH6",
+    "password": "$2a$10$6JPX03bFQXywgIPSWi.dL.mmJcvjbK4EWgsI23RoA96oDzfFJ961m",
     "role": "admin",
+    "verified": true,
+    "loginHistory": [
+      {
+        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+        "ip": "::1",
+        "loginAt": "2026-08-24T07:17:16.068Z"
+      },
+      {
+        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+        "ip": "::1",
+        "loginAt": "2026-08-24T07:20:37.092Z"
+      },
+      {
+        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+        "ip": "::1",
+        "loginAt": "2026-08-24T07:21:39.852Z"
+      },
+      {
+        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+        "ip": "::1",
+        "loginAt": "2026-08-24T07:28:12.858Z"
+      },
+      {
+        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+        "ip": "::1",
+        "loginAt": "2026-08-24T07:29:53.569Z"
+      },
+      {
+        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+        "ip": "::1",
+        "loginAt": "2026-08-24T09:24:13.107Z"
+      },
+      {
+        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36",
+        "ip": "::1",
+        "loginAt": "2026-09-09T18:41:01.624Z"
+      },
+      {
+        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+        "ip": "::1",
+        "loginAt": "2026-09-29T17:50:38.575Z"
+      },
+      {
+        "device": "node",
+        "ip": "::1",
+        "loginAt": "2026-12-15T15:18:19.925Z"
+      },
+      {
+        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "ip": "::1",
+        "loginAt": "2026-12-15T15:24:50.627Z"
+      }
+    ]
+  },
+  {
+    "_id": "4939f0ce-f3d5-4a51-97bb-1e72a6769692",
+    "createdAt": "2026-08-24T05:36:38.918Z",
+    "updatedAt": "2026-08-24T07:26:43.354Z",
+    "name": "tester",
+    "username": "testuser",
+    "email": "tester@gmail.com",
+    "phone": "7894554987",
+    "password": "$2a$10$xR4LsnA18YRZRb/ay4X9VORA41NYZBBu0d4uXQ3hemgcWKDC/hzpa",
+    "role": "user",
+    "otp": "405450",
+    "otpExpiry": "2026-08-24T05:46:38.918Z",
+    "verified": true,
+    "loginHistory": [
+      {
+        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+        "ip": "::1",
+        "loginAt": "2026-08-24T05:37:08.529Z"
+      },
+      {
+        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+        "ip": "::1",
+        "loginAt": "2026-08-24T05:53:50.524Z"
+      },
+      {
+        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+        "ip": "::1",
+        "loginAt": "2026-08-24T07:20:17.282Z"
+      },
+      {
+        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+        "ip": "::1",
+        "loginAt": "2026-08-24T07:26:43.354Z"
+      }
+    ]
+  },
+  {
+    "_id": "manager-rbac-id-002",
+    "createdAt": "2026-12-15T15:17:59.600Z",
+    "updatedAt": "2026-12-15T15:18:20.009Z",
+    "name": "Inventory Manager",
+    "username": "manager",
+    "email": "manager@devstore.com",
+    "phone": "8888888888",
+    "password": "$2a$10$6JPX03bFQXywgIPSWi.dL.tRbnyFs.szaQNKGLRajNnhRKYb6zOD2",
+    "role": "manager",
     "verified": true,
     "loginHistory": [
       {
         "device": "node",
         "ip": "::1",
-        "loginAt": "2026-08-23T06:26:11.543Z"
-      },
-      {
-        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36 Edg/151.0.0.0",
-        "ip": "::1",
-        "loginAt": "2026-08-23T06:26:44.531Z"
-      },
-      {
-        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36 Edg/151.0.0.0",
-        "ip": "::1",
-        "loginAt": "2026-08-23T06:29:00.171Z"
-      },
-      {
-        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36 Edg/151.0.0.0",
-        "ip": "::1",
-        "loginAt": "2026-08-23T06:31:05.298Z"
-      },
-      {
-        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36 Edg/151.0.0.0",
-        "ip": "::1",
-        "loginAt": "2026-08-23T06:31:29.733Z"
-      },
-      {
-        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36 Edg/151.0.0.0",
-        "ip": "::1",
-        "loginAt": "2026-08-23T06:37:53.881Z"
+        "loginAt": "2026-12-15T15:18:20.009Z"
       }
     ]
   },
   {
-    "_id": "22b12cd5-0a01-44c8-b59c-13db08acd75f",
-    "createdAt": "2026-08-23T06:28:44.762Z",
-    "updatedAt": "2026-08-23T06:29:28.509Z",
-    "name": "pratham",
-    "username": "pratham_chadda",
-    "email": "pratham2@gmail.com",
-    "phone": "7894554987",
-    "password": "$2a$10$8H5xBubU7gYPaClDwNVvee0ESyEa.WPkiTvqbbzATdwPji8F5G4.S",
-    "role": "user",
-    "otp": "669440",
-    "otpExpiry": "2026-08-23T06:38:44.761Z",
+    "_id": "analyst-rbac-id-003",
+    "createdAt": "2026-12-15T15:17:59.682Z",
+    "updatedAt": "2026-12-15T15:18:20.077Z",
+    "name": "Business Analyst",
+    "username": "analyst",
+    "email": "analyst@devstore.com",
+    "phone": "7777777777",
+    "password": "$2a$10$6JPX03bFQXywgIPSWi.dL.zCNt8RereYRHgEhyiCX7ooGwAhbGBy6",
+    "role": "analyst",
     "verified": true,
     "loginHistory": [
       {
-        "device": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36 Edg/151.0.0.0",
+        "device": "node",
         "ip": "::1",
-        "loginAt": "2026-08-23T06:29:28.508Z"
+        "loginAt": "2026-12-15T15:18:20.077Z"
       }
     ]
-  },
-  {
-    "_id": "04faf76e-ee42-446f-b2d3-4670b6548e25",
-    "createdAt": "2026-08-23T12:54:20.455Z",
-    "updatedAt": "2026-08-23T12:54:20.455Z",
-    "name": "JWT Test User",
-    "username": "jwtuser_0354",
-    "email": "jwt_test_1787489660354@devstore.com",
-    "phone": "",
-    "password": "$2a$10$T0bGDy3FCx4A7R1MA0xY1ezZPq.QOwJHOKG0Iz4vOYoUV4gBwxszi",
-    "role": "user",
-    "otp": "979580",
-    "otpExpiry": "2026-08-23T13:04:20.454Z",
-    "verified": true
   }
 ]

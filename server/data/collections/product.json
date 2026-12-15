@@ -1,472 +1,347 @@
 [
   {
-    "_id": "0a4c5936-4dbd-448d-88fc-a87079e21626",
-    "createdAt": "2026-07-20T06:03:01.561Z",
-    "updatedAt": "2026-07-21T13:28:07.919Z",
-    "name": "Apple MacBook Pro 16\" M3 Max",
-    "slug": "macbook-pro-16-m3-max",
-    "description": "The ultimate laptop for developers, creators, and power users. Featuring the groundbreaking 16-core M3 Max chip, a gorgeous 16.2\" Liquid Retina XDR display, 48GB of unified memory, and a massive 1TB SSD. Experience up to 22 hours of battery life and studio-quality microphone arrays.",
-    "price": 3499,
-    "discountedPrice": 3299,
-    "images": [
-      "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Computers",
-    "brand": "Apple",
-    "stock": 14,
-    "ratings": 5,
-    "reviewsCount": 1,
-    "isFeatured": true,
-    "isTrending": true,
-    "isTodayDeal": false
-  },
-  {
-    "_id": "1a2a3af4-629a-4b94-92ec-66ffa2681553",
-    "createdAt": "2026-07-20T06:03:01.561Z",
-    "updatedAt": "2026-08-22T18:59:24.120Z",
-    "name": "Sony WH-1000XM5 Wireless Headphones",
-    "slug": "sony-wh-1000xm5-headphones",
-    "description": "Industry-leading noise canceling wireless overhead headphones with two processors controlling 8 microphones, Auto NC Optimizer, and hands-free calling. Features spectacular sound quality and up to 30 hours of continuous wireless playback on a single charge.",
-    "price": 398,
-    "discountedPrice": 348,
-    "images": [
-      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Audio",
-    "brand": "Sony",
-    "stock": 45,
-    "ratings": 4.8,
-    "reviewsCount": 32,
-    "isFeatured": true,
-    "isTrending": false,
-    "isTodayDeal": true,
-    "$inc": {
-      "stock": -1
-    }
-  },
-  {
-    "_id": "05ed6135-70b9-46b8-8a37-b3733dc62255",
-    "createdAt": "2026-07-20T06:03:01.561Z",
-    "updatedAt": "2026-07-20T06:03:01.561Z",
-    "name": "iPhone 15 Pro Max 256GB - Titanium",
-    "slug": "iphone-15-pro-max-titanium",
-    "description": "Forged in titanium and featuring the groundbreaking A17 Pro chip, a customizable Action button, and the most powerful iPhone camera system ever. With a solid 6.7\" Super Retina XDR display carrying 120Hz ProMotion and dynamic island graphics.",
-    "price": 1199,
-    "discountedPrice": 1149,
-    "images": [
-      "https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Smart Phones",
-    "brand": "Apple",
-    "stock": 22,
-    "ratings": 4.7,
-    "reviewsCount": 54,
-    "isFeatured": false,
-    "isTrending": true,
-    "isTodayDeal": false
-  },
-  {
-    "_id": "0947fd63-b786-49f2-849a-3059af503f3d",
-    "createdAt": "2026-07-20T06:03:01.561Z",
-    "updatedAt": "2026-08-22T19:38:22.207Z",
-    "name": "Asus ROG Zephyrus G14 Gaming Laptop",
-    "slug": "asus-rog-zephyrus-g14-gaming",
-    "description": "Dynamic performance in an ultraportable 14\" package. Packing the AMD Ryzen 9 processor and NVIDIA GeForce RTX 4070, a gorgeous 120Hz OLED Nebula display, and custom ROG intelligent cooling configurations.",
-    "price": 1899,
-    "discountedPrice": 1699,
-    "images": [
-      "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Computers",
-    "brand": "Asus",
-    "stock": 15,
-    "ratings": 4.6,
-    "reviewsCount": 15,
-    "isFeatured": true,
-    "isTrending": true,
-    "isTodayDeal": false
-  },
-  {
-    "_id": "99b0f199-8126-4d51-b850-e7c1878b60bc",
-    "createdAt": "2026-07-20T06:03:01.561Z",
-    "updatedAt": "2026-08-22T18:59:24.156Z",
-    "name": "Bose QuietComfort Ultra Wireless Earbuds",
-    "slug": "bose-quietcomfort-ultra-earbuds",
-    "description": "Exceptional noise cancellation engineered with immersive audio features. CustomTune technology shapes the ANC configuration precisely to your ears, ensuring deep resonant music reproduction.",
-    "price": 299,
-    "discountedPrice": 249,
-    "images": [
-      "https://images.unsplash.com/photo-1608156639585-b3a032ef9689?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Audio",
-    "brand": "Bose",
-    "stock": 30,
-    "ratings": 4.5,
-    "reviewsCount": 22,
-    "isFeatured": false,
-    "isTrending": true,
-    "isTodayDeal": true,
-    "$inc": {
-      "stock": -1
-    }
-  },
-  {
-    "_id": "ca52e8c9-278f-412c-b131-337a9a7b4f5e",
-    "createdAt": "2026-07-20T06:03:01.561Z",
-    "updatedAt": "2026-07-20T06:03:01.561Z",
-    "name": "Apple Watch Ultra 2 - Titanium Loop",
-    "slug": "apple-watch-ultra-2-titanium",
-    "description": "The ultimate sports smartwatch designed for tracking endurance. Featuring a massive bright 3,000-nits Always-On Retina display, dual frequency GPS, customizable tactile Action Button, and cellular support.",
-    "price": 799,
-    "discountedPrice": 779,
-    "images": [
-      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Wearables",
-    "brand": "Apple",
-    "stock": 18,
-    "ratings": 4.8,
-    "reviewsCount": 11,
-    "isFeatured": false,
-    "isTrending": false,
-    "isTodayDeal": false
-  },
-  {
-    "_id": "464daa43-208f-44b2-89a7-27bd27ff8839",
-    "createdAt": "2026-07-20T06:03:01.561Z",
-    "updatedAt": "2026-07-20T06:03:01.561Z",
-    "name": "Sony PlayStation 5 Slim Console Digital Edition",
-    "slug": "sony-playstation-5-digital",
-    "description": "Experience lightning-fast loading with an ultra-high speed SSD, deeper immersion with support for haptic feedback, adaptive triggers, and 3D Audio, and an all-new generation of incredible PlayStation games.",
-    "price": 449,
-    "discountedPrice": 449,
-    "images": [
-      "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Gaming",
-    "brand": "Sony",
-    "stock": 50,
-    "ratings": 4.9,
-    "reviewsCount": 88,
-    "isFeatured": true,
-    "isTrending": true,
-    "isTodayDeal": false
-  },
-  {
-    "_id": "eb3a4c1d-52cf-4415-909f-76a366352fb8",
-    "createdAt": "2026-07-26T07:37:20.798Z",
-    "updatedAt": "2026-08-22T18:59:24.189Z",
-    "name": "Dell XPS 15 OLED - Core i9 13900H",
-    "slug": "dell-xps-15-oled-i9",
-    "description": "Dell's flagship 15\" creator laptop featuring a stunning 3.5K OLED HDR display, Intel Core i9-13900H, NVIDIA GeForce RTX 4070, 32GB DDR5 RAM, and a 1TB NVMe SSD. An absolute powerhouse for video editing, 3D rendering, and demanding workloads — all wrapped in a sleek CNC-machined aluminium chassis.",
-    "price": 2499,
-    "discountedPrice": 2199,
-    "images": [
-      "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Computers",
-    "brand": "Dell",
-    "stock": 12,
-    "ratings": 4.7,
-    "reviewsCount": 29,
-    "isFeatured": true,
-    "isTrending": false,
-    "isTodayDeal": true,
-    "$inc": {
-      "stock": -1
-    }
-  },
-  {
-    "_id": "498051b6-edb8-4c8c-a6d2-579ce82087f2",
-    "createdAt": "2026-07-26T07:37:20.807Z",
-    "updatedAt": "2026-07-26T07:37:20.807Z",
-    "name": "Microsoft Surface Laptop Studio 2",
-    "slug": "microsoft-surface-laptop-studio-2",
-    "description": "The most powerful Surface ever. The Surface Laptop Studio 2 features Intel Core i7-13700H, NVIDIA GeForce RTX 4060, a unique pull-forward 14.4\" touchscreen that transforms into a versatile studio canvas. Perfect for designers, artists, and creative professionals who demand flexibility.",
-    "price": 2399,
-    "discountedPrice": 2249,
-    "images": [
-      "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Computers",
-    "brand": "Microsoft",
-    "stock": 8,
-    "ratings": 4.6,
-    "reviewsCount": 17,
-    "isFeatured": false,
-    "isTrending": true,
-    "isTodayDeal": false
-  },
-  {
-    "_id": "adfa4900-908a-4c43-bef4-1b31761b579f",
-    "createdAt": "2026-07-26T07:37:20.814Z",
-    "updatedAt": "2026-07-26T07:37:20.814Z",
-    "name": "Samsung Galaxy Book4 Ultra 16\"",
-    "slug": "samsung-galaxy-book4-ultra-16",
-    "description": "Samsung's premium 16\" laptop designed for entertainment and productivity. Powered by Intel Core Ultra 9, up to NVIDIA GeForce RTX 4070, and an immersive 3K Dynamic AMOLED 2X 120Hz display that delivers vivid, true-to-life colors. Seamlessly integrates with your Galaxy devices via Multi Control.",
-    "price": 2199,
-    "discountedPrice": 1999,
-    "images": [
-      "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1484788984921-03950022c9ef?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Computers",
-    "brand": "Samsung",
-    "stock": 15,
-    "ratings": 4.5,
-    "reviewsCount": 21,
-    "isFeatured": false,
-    "isTrending": true,
-    "isTodayDeal": false
-  },
-  {
-    "_id": "cb9127a4-33e0-4416-ba9e-926ee338dbc9",
-    "createdAt": "2026-07-26T07:37:20.823Z",
-    "updatedAt": "2026-07-26T07:37:20.823Z",
-    "name": "Samsung Galaxy S24 Ultra 512GB",
-    "slug": "samsung-galaxy-s24-ultra-512gb",
-    "description": "The pinnacle of Samsung's smartphone lineup. The Galaxy S24 Ultra includes an integrated S Pen, a 200MP quad-camera system with 100x Space Zoom, Snapdragon 8 Gen 3 processor, a 6.8\" QHD+ Dynamic AMOLED display with 120Hz, and 5000mAh battery with 45W fast charging.",
-    "price": 1299,
-    "discountedPrice": 1199,
-    "images": [
-      "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Smart Phones",
-    "brand": "Samsung",
-    "stock": 35,
-    "ratings": 4.8,
-    "reviewsCount": 67,
-    "isFeatured": true,
-    "isTrending": true,
-    "isTodayDeal": false
-  },
-  {
-    "_id": "12840aba-4936-48f8-b9e2-a13d7060137c",
-    "createdAt": "2026-07-26T07:37:20.837Z",
-    "updatedAt": "2026-08-22T18:59:24.229Z",
-    "name": "Google Pixel 9 Pro XL 256GB",
-    "slug": "google-pixel-9-pro-xl-256gb",
-    "description": "Powered by Google Tensor G4, the Pixel 9 Pro XL redefines AI-first photography. A triple camera system with 50MP main, 5x optical zoom, 6.8\" LTPO Super Actua display, and exclusive Google AI features including Magic Eraser, Photo Unblur, and Best Take for the perfect shot every time.",
-    "price": 1099,
-    "discountedPrice": 999,
-    "images": [
-      "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Smart Phones",
-    "brand": "Google",
-    "stock": 28,
-    "ratings": 4.7,
-    "reviewsCount": 41,
-    "isFeatured": false,
-    "isTrending": true,
-    "isTodayDeal": true,
-    "$inc": {
-      "stock": -1
-    }
-  },
-  {
-    "_id": "23ec07f1-cb31-415c-8fc7-2f8e02e61cd5",
-    "createdAt": "2026-07-26T07:37:20.847Z",
-    "updatedAt": "2026-07-26T07:37:20.847Z",
-    "name": "Samsung Galaxy Z Fold 6 512GB",
-    "slug": "samsung-galaxy-z-fold-6-512gb",
-    "description": "The ultimate foldable flagship. Unfold a stunning 7.6\" AMOLED display for an immersive tablet-like experience, then fold it into a sleek 6.3\" cover screen smartphone. Galaxy AI productivity tools, Snapdragon 8 Gen 3, and a titanium frame make the Z Fold 6 a device unlike anything else.",
-    "price": 1899,
-    "discountedPrice": 1799,
-    "images": [
-      "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Smart Phones",
-    "brand": "Samsung",
-    "stock": 20,
-    "ratings": 4.6,
-    "reviewsCount": 33,
-    "isFeatured": true,
-    "isTrending": false,
-    "isTodayDeal": false
-  },
-  {
-    "_id": "c0908546-518f-4496-883c-109fd53e0b4b",
-    "createdAt": "2026-07-26T07:37:20.853Z",
-    "updatedAt": "2026-07-26T07:37:20.853Z",
-    "name": "Sony WF-1000XM5 True Wireless Earbuds",
-    "slug": "sony-wf-1000xm5-earbuds",
-    "description": "Sony's most advanced true wireless earbuds with industry-leading noise cancellation. Featuring the V2 and HD Noise Canceling Processor QN2e chipset duo, exceptional 8.4mm drivers for full-range audio, multipoint Bluetooth connection, and up to 36 hours total battery life with the compact charging case.",
-    "price": 299,
-    "discountedPrice": 259,
-    "images": [
-      "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1608156639585-b3a032ef9689?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Audio",
-    "brand": "Sony",
-    "stock": 60,
-    "ratings": 4.8,
-    "reviewsCount": 74,
-    "isFeatured": true,
-    "isTrending": true,
-    "isTodayDeal": false
-  },
-  {
-    "_id": "7b4ce050-294b-4599-ae36-575e966cce58",
-    "createdAt": "2026-07-26T07:37:20.859Z",
-    "updatedAt": "2026-08-22T18:13:24.324Z",
-    "name": "LG TONE Free T90S Earbuds with UVnano",
-    "slug": "lg-tone-free-t90s-earbuds",
-    "description": "Premium true wireless earbuds featuring Meridian-tuned audio, Active Noise Cancellation, and the unique UVnano charging case that uses UV-C LED light to sanitize each earbud while charging. Dolby Head Tracking provides a theater-like spatial audio experience wherever you go.",
-    "price": 199,
-    "discountedPrice": 169,
-    "images": [
-      "https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Audio",
-    "brand": "LG",
-    "stock": 40,
-    "ratings": 4.4,
-    "reviewsCount": 26,
-    "isFeatured": false,
-    "isTrending": false,
-    "isTodayDeal": true,
-    "$inc": {
-      "stock": -1
-    }
-  },
-  {
-    "_id": "485676a9-7066-4781-9bfd-a9a90476aa29",
-    "createdAt": "2026-07-26T07:37:20.867Z",
-    "updatedAt": "2026-08-22T18:13:24.259Z",
-    "name": "Samsung Galaxy Watch 7 Classic 47mm",
-    "slug": "samsung-galaxy-watch-7-classic-47mm",
-    "description": "The iconic rotating bezel returns on the Galaxy Watch 7 Classic. Packed with advanced health sensors including BioActive Sensor for body composition, ECG, blood pressure monitoring, and sleep coaching powered by Google's Wear OS. A sapphire crystal glass display and 47mm stainless steel case ensure lasting durability.",
-    "price": 499,
-    "discountedPrice": 449,
-    "images": [
-      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Wearables",
-    "brand": "Samsung",
-    "stock": 25,
-    "ratings": 4.6,
-    "reviewsCount": 38,
-    "isFeatured": true,
-    "isTrending": true,
-    "isTodayDeal": false,
-    "$inc": {
-      "stock": -1
-    }
-  },
-  {
-    "_id": "8d678f37-12b1-4be2-9f89-8030352cd200",
-    "createdAt": "2026-07-26T07:37:20.873Z",
-    "updatedAt": "2026-08-22T18:13:24.356Z",
-    "name": "Google Pixel Watch 3 45mm LTE",
-    "slug": "google-pixel-watch-3-45mm-lte",
-    "description": "The Pixel Watch 3 is Google's most capable smartwatch yet. With a large 45mm always-on AMOLED display, Fitbit-powered health tracking, emergency SOS, Loss of Pulse Detection, and seamless Google ecosystem integration. Built with recycled aluminium and a Gorilla Glass 5 lens for premium durability.",
-    "price": 449,
-    "discountedPrice": 399,
-    "images": [
-      "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Wearables",
-    "brand": "Google",
-    "stock": 18,
-    "ratings": 4.5,
-    "reviewsCount": 19,
-    "isFeatured": false,
-    "isTrending": true,
-    "isTodayDeal": false,
-    "$inc": {
-      "stock": -1
-    }
-  },
-  {
-    "_id": "a7567c3e-eed8-4c4e-b02f-d29c453d981c",
-    "createdAt": "2026-07-26T07:37:20.879Z",
-    "updatedAt": "2026-08-22T18:13:24.288Z",
-    "name": "Razer BlackShark V2 Pro Wireless Headset",
-    "slug": "razer-blackshark-v2-pro-wireless",
-    "description": "Esports-grade wireless audio engineered with THX Spatial Audio for 360° directional precision. Features Razer's TriForce Titanium 50mm drivers tuned to separate highs, mids, and lows, HyperClear Super Wideband Mic for crystal clear voice chat, and up to 70 hours of battery life.",
-    "price": 199,
-    "discountedPrice": 169,
-    "images": [
-      "https://images.unsplash.com/photo-1592478411213-6153e4ebc07d?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Gaming",
-    "brand": "Razer",
+    "_id": "a9cd6808-a4c9-4010-8e37-81e3b878e9c7",
+    "createdAt": "2026-12-15T15:17:59.690Z",
+    "updatedAt": "2026-12-15T15:18:34.410Z",
+    "sku": "NK-FTW-270",
+    "name": "Nike Air Max 270",
+    "slug": "nike-air-max-270",
+    "category": "Footwear",
+    "brand": "Nike",
+    "price": 160,
+    "discountedPrice": 160,
     "stock": 42,
-    "ratings": 4.7,
-    "reviewsCount": 55,
-    "isFeatured": false,
-    "isTrending": true,
-    "isTodayDeal": true,
-    "$inc": {
-      "stock": -1
-    }
-  },
-  {
-    "_id": "d1d5b54f-5b15-4a40-842c-d523d5af3e58",
-    "createdAt": "2026-07-26T07:37:20.885Z",
-    "updatedAt": "2026-08-22T18:13:24.224Z",
-    "name": "Asus ROG Ally X Gaming Handheld",
-    "slug": "asus-rog-ally-x-gaming-handheld",
-    "description": "The ultimate Windows 11 gaming handheld with AMD Ryzen Z1 Extreme processor, a buttery-smooth 120Hz 7\" FHD display, 24GB LPDDR5X RAM, 1TB SSD, and an upgraded 80Wh battery for all-day gaming sessions. Play your entire PC gaming library — Steam, Xbox Game Pass, Epic — on the go.",
-    "price": 899,
-    "discountedPrice": 799,
+    "sold": 138,
+    "revenue": 22080,
+    "description": "Nike Nike Air Max 270 (Footwear)",
     "images": [
-      "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800"
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=800"
     ],
-    "category": "Gaming",
-    "brand": "Asus",
-    "stock": 16,
-    "ratings": 4.8,
-    "reviewsCount": 43,
-    "isFeatured": true,
-    "isTrending": true,
-    "isTodayDeal": false,
-    "$inc": {
-      "stock": -1
-    }
-  },
-  {
-    "_id": "05419fe0-7db4-4cfd-a000-a5ed1df3f890",
-    "createdAt": "2026-07-26T07:37:20.891Z",
-    "updatedAt": "2026-08-22T18:28:10.155Z",
-    "name": "Microsoft Xbox Series X 1TB Console",
-    "slug": "microsoft-xbox-series-x-1tb",
-    "description": "The most powerful Xbox ever. Delivering true 4K gaming at up to 120 FPS with ray-tracing, powered by a 12 teraflop GPU and custom NVMe SSD for near-instant load times. Xbox Game Pass Ultimate gives you access to hundreds of games on day one, including all first-party titles from Microsoft Studios.",
-    "price": 499,
-    "discountedPrice": 479,
-    "images": [
-      "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&q=80&w=800",
-      "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&q=80&w=800"
-    ],
-    "category": "Gaming",
-    "brand": "Microsoft",
-    "stock": 55,
     "ratings": 4.9,
-    "reviewsCount": 102,
+    "reviewsCount": 84,
     "isFeatured": true,
-    "isTrending": false,
-    "isTodayDeal": false,
-    "$inc": {
-      "stock": -2
-    }
+    "isTrending": true
+  },
+  {
+    "_id": "fd1a738a-8051-44db-ab1d-263b0a061e2f",
+    "createdAt": "2026-12-15T15:17:59.690Z",
+    "updatedAt": "2026-12-15T15:18:34.435Z",
+    "sku": "NK-FTW-P41",
+    "name": "Nike Air Zoom Pegasus 41",
+    "slug": "nike-air-zoom-pegasus-41",
+    "category": "Footwear",
+    "brand": "Nike",
+    "price": 140,
+    "discountedPrice": 140,
+    "stock": 35,
+    "sold": 112,
+    "revenue": 15680,
+    "description": "Nike Nike Air Zoom Pegasus 41 (Footwear)",
+    "images": [
+      "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&q=80&w=800"
+    ],
+    "ratings": 4.8,
+    "reviewsCount": 65,
+    "isFeatured": true,
+    "isTrending": true
+  },
+  {
+    "_id": "9e14b120-3b44-4df6-896e-90d578737aa3",
+    "createdAt": "2026-12-15T15:17:59.690Z",
+    "updatedAt": "2026-12-15T15:18:34.456Z",
+    "sku": "NK-FTW-AJ1",
+    "name": "Air Jordan 1 Retro High OG",
+    "slug": "air-jordan-1-retro-high-og",
+    "category": "Footwear",
+    "brand": "Jordan",
+    "price": 180,
+    "discountedPrice": 180,
+    "stock": 8,
+    "sold": 195,
+    "revenue": 35100,
+    "description": "Jordan Air Jordan 1 Retro High OG (Footwear)",
+    "images": [
+      "https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&q=80&w=800"
+    ],
+    "ratings": 4.9,
+    "reviewsCount": 142,
+    "isFeatured": true,
+    "isTrending": true
+  },
+  {
+    "_id": "83fcff2f-188e-4895-80dd-893bc24e4c30",
+    "createdAt": "2026-12-15T15:17:59.690Z",
+    "updatedAt": "2026-12-15T15:18:34.472Z",
+    "sku": "NK-FTW-DNK",
+    "name": "Nike Dunk Low Retro",
+    "slug": "nike-dunk-low-retro",
+    "category": "Footwear",
+    "brand": "Nike",
+    "price": 115,
+    "discountedPrice": 115,
+    "stock": 28,
+    "sold": 210,
+    "revenue": 24150,
+    "description": "Nike Nike Dunk Low Retro (Footwear)",
+    "images": [
+      "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&q=80&w=800"
+    ],
+    "ratings": 4.8,
+    "reviewsCount": 118,
+    "isFeatured": true,
+    "isTrending": false
+  },
+  {
+    "_id": "24282154-2822-4b1e-a709-208e6ad7272b",
+    "createdAt": "2026-12-15T15:17:59.690Z",
+    "updatedAt": "2026-12-15T15:17:59.690Z",
+    "sku": "NK-FTW-MET",
+    "name": "Nike Metcon 9 Training Shoes",
+    "slug": "nike-metcon-9-training-shoes",
+    "category": "Footwear",
+    "brand": "Nike",
+    "price": 150,
+    "discountedPrice": 139,
+    "stock": 11,
+    "sold": 76,
+    "revenue": 11400,
+    "description": "Larger Hyperlift plate, rope wrap reinforcement, and dual-density midsole built for heavy lifting and HIIT.",
+    "images": [
+      "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&q=80&w=800"
+    ],
+    "ratings": 4.7,
+    "reviewsCount": 47,
+    "isFeatured": false,
+    "isTrending": true
+  },
+  {
+    "_id": "dc2f2c0d-fa22-4ea7-8118-b50c7ea6f633",
+    "createdAt": "2026-12-15T15:17:59.690Z",
+    "updatedAt": "2026-12-15T15:18:34.488Z",
+    "sku": "NK-FTW-VPF",
+    "name": "Nike Vaporfly 3 Race Day",
+    "slug": "nike-vaporfly-3-race-day",
+    "category": "Footwear",
+    "brand": "Nike",
+    "price": 260,
+    "discountedPrice": 260,
+    "stock": 6,
+    "sold": 54,
+    "revenue": 14040,
+    "description": "Nike Nike Vaporfly 3 Race Day (Footwear)",
+    "images": [
+      "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&q=80&w=800"
+    ],
+    "ratings": 4.9,
+    "reviewsCount": 39,
+    "isFeatured": true,
+    "isTrending": true
+  },
+  {
+    "_id": "aa68f892-36b1-403d-a965-d0bf349ee4a2",
+    "createdAt": "2026-12-15T15:17:59.690Z",
+    "updatedAt": "2026-12-15T15:18:34.510Z",
+    "sku": "NK-APP-TFH",
+    "name": "Nike Sportswear Tech Fleece Hoodie",
+    "slug": "nike-sportswear-tech-fleece-hoodie",
+    "category": "Apparel",
+    "brand": "Nike",
+    "price": 130,
+    "discountedPrice": 130,
+    "stock": 48,
+    "sold": 164,
+    "revenue": 21320,
+    "description": "Nike Nike Sportswear Tech Fleece Hoodie (Apparel)",
+    "images": [
+      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=800"
+    ],
+    "ratings": 4.8,
+    "reviewsCount": 91,
+    "isFeatured": true,
+    "isTrending": true
+  },
+  {
+    "_id": "837f547d-f206-49fb-a9b4-d55b486eafa1",
+    "createdAt": "2026-12-15T15:17:59.690Z",
+    "updatedAt": "2026-12-15T15:18:34.546Z",
+    "sku": "NK-APP-DFT",
+    "name": "Nike Dri-FIT Legend Training Tee",
+    "slug": "nike-dri-fit-legend-training-tee",
+    "category": "Apparel",
+    "brand": "Nike",
+    "price": 35,
+    "discountedPrice": 35,
+    "stock": 95,
+    "sold": 320,
+    "revenue": 11200,
+    "description": "Nike Nike Dri-FIT Legend Training Tee (Apparel)",
+    "images": [
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&q=80&w=800"
+    ],
+    "ratings": 4.6,
+    "reviewsCount": 150,
+    "isFeatured": false,
+    "isTrending": false
+  },
+  {
+    "_id": "26a1ecf8-d932-4418-9faa-1f88f199e29b",
+    "createdAt": "2026-12-15T15:17:59.690Z",
+    "updatedAt": "2026-12-15T15:17:59.690Z",
+    "sku": "NK-APP-JOG",
+    "name": "Nike Club Fleece Joggers",
+    "slug": "nike-club-fleece-joggers",
+    "category": "Apparel",
+    "brand": "Nike",
+    "price": 65,
+    "discountedPrice": 60,
+    "stock": 58,
+    "sold": 185,
+    "revenue": 12025,
+    "description": "Brushed-back fleece joggers with ribbed ankle cuffs and elastic waistband for everyday comfort.",
+    "images": [
+      "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&q=80&w=800"
+    ],
+    "ratings": 4.7,
+    "reviewsCount": 77,
+    "isFeatured": false,
+    "isTrending": true
+  },
+  {
+    "_id": "ed666422-d243-420e-a5a7-f7cacd95c130",
+    "createdAt": "2026-12-15T15:17:59.690Z",
+    "updatedAt": "2026-12-15T15:18:34.574Z",
+    "sku": "NK-APP-WND",
+    "name": "Nike Windrunner Hooded Jacket",
+    "slug": "nike-windrunner-hooded-jacket",
+    "category": "Apparel",
+    "brand": "Nike",
+    "price": 110,
+    "discountedPrice": 110,
+    "stock": 9,
+    "sold": 88,
+    "revenue": 9680,
+    "description": "Nike Nike Windrunner Hooded Jacket (Apparel)",
+    "images": [
+      "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=800"
+    ],
+    "ratings": 4.7,
+    "reviewsCount": 53,
+    "isFeatured": false,
+    "isTrending": false
+  },
+  {
+    "_id": "f05363dd-cbd8-4b20-9729-d4b2556bfcb3",
+    "createdAt": "2026-12-15T15:17:59.690Z",
+    "updatedAt": "2026-12-15T15:17:59.690Z",
+    "sku": "NK-APP-PRO",
+    "name": "Nike Pro Dri-FIT Compression Shorts",
+    "slug": "nike-pro-dri-fit-compression-shorts",
+    "category": "Apparel",
+    "brand": "Nike Pro",
+    "price": 38,
+    "discountedPrice": 38,
+    "stock": 64,
+    "sold": 142,
+    "revenue": 5396,
+    "description": "Lightweight stretchy support with mesh gusset ventilation for high-output training sessions.",
+    "images": [
+      "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=800"
+    ],
+    "ratings": 4.6,
+    "reviewsCount": 64,
+    "isFeatured": false,
+    "isTrending": false
+  },
+  {
+    "_id": "39a9aca3-8c20-441f-b8dd-a181a873642c",
+    "createdAt": "2026-12-15T15:17:59.690Z",
+    "updatedAt": "2026-12-15T15:18:34.595Z",
+    "sku": "NK-ACC-DUF",
+    "name": "Nike Brasilia 9.5 Training Duffel Bag",
+    "slug": "nike-brasilia-9-5-training-duffel",
+    "category": "Accessories",
+    "brand": "Nike",
+    "price": 45,
+    "discountedPrice": 45,
+    "stock": 31,
+    "sold": 96,
+    "revenue": 4320,
+    "description": "Nike Nike Brasilia 9.5 Training Duffel Bag (Accessories)",
+    "images": [
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&q=80&w=800"
+    ],
+    "ratings": 4.8,
+    "reviewsCount": 83,
+    "isFeatured": false,
+    "isTrending": false
+  },
+  {
+    "_id": "d408cfb5-15ad-4f37-a45e-b3bf575339f9",
+    "createdAt": "2026-12-15T15:17:59.690Z",
+    "updatedAt": "2026-12-15T15:17:59.690Z",
+    "sku": "NK-ACC-SCK",
+    "name": "Nike Everyday Plus Cushioned Socks (6-Pack)",
+    "slug": "nike-everyday-plus-cushioned-socks",
+    "category": "Accessories",
+    "brand": "Nike",
+    "price": 28,
+    "discountedPrice": 28,
+    "stock": 120,
+    "sold": 410,
+    "revenue": 11480,
+    "description": "Extra cushioning under heel and forefoot with snug arch band and breathable Dri-FIT knit.",
+    "images": [
+      "https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&q=80&w=800"
+    ],
+    "ratings": 4.9,
+    "reviewsCount": 215,
+    "isFeatured": false,
+    "isTrending": true
+  },
+  {
+    "_id": "c785c9dc-fb37-4dbe-afc1-cb172c4e3c59",
+    "createdAt": "2026-12-15T15:17:59.690Z",
+    "updatedAt": "2026-12-15T15:17:59.690Z",
+    "sku": "NK-EQP-SOC",
+    "name": "Nike Premier League Flight Soccer Ball",
+    "slug": "nike-premier-league-flight-soccer-ball",
+    "category": "Equipment",
+    "brand": "Nike",
+    "price": 165,
+    "discountedPrice": 155,
+    "stock": 13,
+    "sold": 49,
+    "revenue": 8085,
+    "description": "Molded Aerowsculpt grooves disrupt airflow for truer flight with All Conditions Control (ACC) grip texture.",
+    "images": [
+      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=800"
+    ],
+    "ratings": 4.8,
+    "reviewsCount": 31,
+    "isFeatured": true,
+    "isTrending": false
+  },
+  {
+    "_id": "da6f6021-5cd6-44a2-a7a9-95d1844bf015",
+    "createdAt": "2026-12-15T15:18:20.322Z",
+    "updatedAt": "2026-12-15T15:18:34.616Z",
+    "sku": "NK-EQP-VOM",
+    "name": "Nike Vomero 18 Running Shoes",
+    "slug": "nike-vomero-18-running-shoes",
+    "category": "Footwear",
+    "brand": "Nike",
+    "price": 155,
+    "discountedPrice": 155,
+    "stock": 24,
+    "sold": 40,
+    "revenue": 6200,
+    "description": "Nike Nike Vomero 18 Running Shoes (Footwear)",
+    "images": [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=800"
+    ],
+    "ratings": 4.8,
+    "reviewsCount": 0,
+    "isFeatured": false,
+    "isTrending": false
   }
 ]

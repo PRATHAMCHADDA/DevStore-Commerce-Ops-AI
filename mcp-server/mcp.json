@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "devstore-inventory": {
+      "command": "node",
+      "args": ["./mcp-server/index.js"],
+      "env": {
+        "DEVSTORE_API_URL": "http://localhost:5000",
+        "DEVSTORE_AGENT_API_KEY": "devstore_agent_key_2026"
+      }
+    }
+  }
+}

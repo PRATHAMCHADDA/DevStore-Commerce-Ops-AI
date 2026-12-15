@@ -40,5 +40,19 @@
     "postalCode": "141003",
     "country": "India",
     "isDefault": false
+  },
+  {
+    "_id": "9196390d-3db1-4cc8-a3cd-83060152544a",
+    "createdAt": "2026-08-24T07:27:38.003Z",
+    "updatedAt": "2026-08-24T07:27:38.003Z",
+    "userId": "4939f0ce-f3d5-4a51-97bb-1e72a6769692",
+    "name": "poropjgr",
+    "phone": "rytey4",
+    "street": "Second Industrial Street",
+    "city": "Sharjah",
+    "state": "Sharjah Emirate",
+    "postalCode": "545745",
+    "country": "United Arab Emirates",
+    "isDefault": false
   }
 ]

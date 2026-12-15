@@ -1,78 +1,204 @@
 [
   {
-    "_id": "2372f7b4-9aa6-4b80-9f53-f2d84a276d50",
-    "createdAt": "2026-08-22T18:59:24.086Z",
-    "updatedAt": "2026-08-22T18:59:24.119Z",
-    "orderId": "DEV-193990",
+    "_id": "2e78726a-61fe-4830-97d8-0bdc76a6a5cf",
+    "createdAt": "2026-12-10T15:17:59.691Z",
+    "updatedAt": "2026-12-15T15:17:59.691Z",
+    "orderId": "NKE-2026-1001",
     "userId": "admin-super-id-001",
+    "customerName": "Aarav Sharma",
     "items": [
       {
-        "productId": "1a2a3af4-629a-4b94-92ec-66ffa2681553",
-        "name": "Sony WH-1000XM5 Wireless Headphones",
-        "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800",
-        "quantity": 1,
-        "price": 348
+        "productId": "a9cd6808-a4c9-4010-8e37-81e3b878e9c7",
+        "sku": "NK-FTW-270",
+        "name": "Nike Air Max 270",
+        "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=800",
+        "quantity": 2,
+        "price": 160
       },
       {
-        "productId": "99b0f199-8126-4d51-b850-e7c1878b60bc",
-        "name": "Bose QuietComfort Ultra Wireless Earbuds",
-        "image": "https://images.unsplash.com/photo-1608156639585-b3a032ef9689?auto=format&fit=crop&q=80&w=800",
+        "productId": "aa68f892-36b1-403d-a965-d0bf349ee4a2",
+        "sku": "NK-APP-TFH",
+        "name": "Nike Sportswear Tech Fleece Hoodie",
+        "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=800",
         "quantity": 1,
-        "price": 249
-      },
-      {
-        "productId": "eb3a4c1d-52cf-4415-909f-76a366352fb8",
-        "name": "Dell XPS 15 OLED - Core i9 13900H",
-        "image": "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&q=80&w=800",
-        "quantity": 1,
-        "price": 2199
-      },
-      {
-        "productId": "12840aba-4936-48f8-b9e2-a13d7060137c",
-        "name": "Google Pixel 9 Pro XL 256GB",
-        "image": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&q=80&w=800",
-        "quantity": 1,
-        "price": 999
+        "price": 130
       }
     ],
-    "shippingAddress": {
-      "_id": "f38ac2e1-5a3e-43ff-b7a1-81efa51ed879",
-      "createdAt": "2026-08-22T18:59:18.420Z",
-      "updatedAt": "2026-08-22T18:59:18.420Z",
-      "userId": "admin-super-id-001",
-      "name": "pratham",
-      "phone": "7894554987",
-      "street": "Chimeny Road",
-      "city": "Ludhiana",
-      "state": "Punjab",
-      "postalCode": "141003",
-      "country": "India",
-      "isDefault": false
+    "paymentMethod": "stripe",
+    "paymentStatus": "paid",
+    "deliveryStatus": "delivered",
+    "prices": {
+      "subtotal": 450,
+      "shipping": 0,
+      "tax": 36,
+      "discount": 0,
+      "grandTotal": 486
     },
-    "billingAddress": {
-      "_id": "f38ac2e1-5a3e-43ff-b7a1-81efa51ed879",
-      "createdAt": "2026-08-22T18:59:18.420Z",
-      "updatedAt": "2026-08-22T18:59:18.420Z",
-      "userId": "admin-super-id-001",
-      "name": "pratham",
-      "phone": "7894554987",
-      "street": "Chimeny Road",
-      "city": "Ludhiana",
-      "state": "Punjab",
-      "postalCode": "141003",
-      "country": "India",
-      "isDefault": false
+    "dates": {
+      "placed": "2026-12-10T15:17:59.691Z",
+      "shipped": "2026-12-11T15:17:59.691Z",
+      "delivered": "2026-12-13T15:17:59.691Z"
+    }
+  },
+  {
+    "_id": "4180189a-0ec5-4ea5-beed-ce257a56d004",
+    "createdAt": "2026-12-12T15:17:59.691Z",
+    "updatedAt": "2026-12-15T15:17:59.691Z",
+    "orderId": "NKE-2026-1002",
+    "userId": "manager-rbac-id-002",
+    "customerName": "Maya Lin",
+    "items": [
+      {
+        "productId": "9e14b120-3b44-4df6-896e-90d578737aa3",
+        "sku": "NK-FTW-AJ1",
+        "name": "Air Jordan 1 Retro High OG",
+        "image": "https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&q=80&w=800",
+        "quantity": 1,
+        "price": 180
+      },
+      {
+        "productId": "d408cfb5-15ad-4f37-a45e-b3bf575339f9",
+        "sku": "NK-ACC-SCK",
+        "name": "Nike Everyday Plus Cushioned Socks (6-Pack)",
+        "image": "https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?auto=format&fit=crop&q=80&w=800",
+        "quantity": 3,
+        "price": 28
+      }
+    ],
+    "paymentMethod": "razorpay",
+    "paymentStatus": "paid",
+    "deliveryStatus": "shipped",
+    "prices": {
+      "subtotal": 264,
+      "shipping": 0,
+      "tax": 21.12,
+      "discount": 0,
+      "grandTotal": 285.12
     },
-    "paymentMethod": "cod",
+    "dates": {
+      "placed": "2026-12-12T15:17:59.691Z",
+      "shipped": "2026-12-13T15:17:59.691Z"
+    }
+  },
+  {
+    "_id": "bee6e04a-09cf-4e30-a780-9435214ba7ac",
+    "createdAt": "2026-12-13T15:17:59.691Z",
+    "updatedAt": "2026-12-15T15:17:59.691Z",
+    "orderId": "NKE-2026-1003",
+    "userId": "analyst-rbac-id-003",
+    "customerName": "Devon Brooks",
+    "items": [
+      {
+        "productId": "dc2f2c0d-fa22-4ea7-8118-b50c7ea6f633",
+        "sku": "NK-FTW-VPF",
+        "name": "Nike Vaporfly 3 Race Day",
+        "image": "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&q=80&w=800",
+        "quantity": 1,
+        "price": 260
+      },
+      {
+        "productId": "837f547d-f206-49fb-a9b4-d55b486eafa1",
+        "sku": "NK-APP-DFT",
+        "name": "Nike Dri-FIT Legend Training Tee",
+        "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&q=80&w=800",
+        "quantity": 2,
+        "price": 35
+      }
+    ],
+    "paymentMethod": "stripe",
+    "paymentStatus": "paid",
+    "deliveryStatus": "delivered",
+    "prices": {
+      "subtotal": 330,
+      "shipping": 0,
+      "tax": 26.4,
+      "discount": 20,
+      "grandTotal": 336.4
+    },
+    "dates": {
+      "placed": "2026-12-13T15:17:59.691Z",
+      "shipped": "2026-12-14T15:17:59.691Z",
+      "delivered": "2026-12-15T03:17:59.691Z"
+    }
+  },
+  {
+    "_id": "476a9c12-cc2b-41c3-817f-359190b1144b",
+    "createdAt": "2026-12-15T09:17:59.691Z",
+    "updatedAt": "2026-12-15T15:17:59.691Z",
+    "orderId": "NKE-2026-1004",
+    "userId": "admin-super-id-001",
+    "customerName": "Elena Vance",
+    "items": [
+      {
+        "productId": "fd1a738a-8051-44db-ab1d-263b0a061e2f",
+        "sku": "NK-FTW-P41",
+        "name": "Nike Air Zoom Pegasus 41",
+        "image": "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&q=80&w=800",
+        "quantity": 2,
+        "price": 140
+      },
+      {
+        "productId": "39a9aca3-8c20-441f-b8dd-a181a873642c",
+        "sku": "NK-ACC-DUF",
+        "name": "Nike Brasilia 9.5 Training Duffel Bag",
+        "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&q=80&w=800",
+        "quantity": 1,
+        "price": 45
+      }
+    ],
+    "paymentMethod": "paypal",
     "paymentStatus": "paid",
     "deliveryStatus": "processing",
     "prices": {
-      "subtotal": 3795,
+      "subtotal": 325,
       "shipping": 0,
-      "tax": 569.25,
+      "tax": 26,
       "discount": 0,
-      "grandTotal": 4364.25
+      "grandTotal": 351
     },
-    "paymentId": "cod_tx_DEV-193990"
+    "dates": {
+      "placed": "2026-12-15T09:17:59.691Z"
+    }
+  },
+  {
+    "_id": "7fe52385-9817-4cc2-adba-0fda59597233",
+    "createdAt": "2026-12-14T15:17:59.691Z",
+    "updatedAt": "2026-12-15T15:17:59.691Z",
+    "orderId": "NKE-2026-1005",
+    "userId": "manager-rbac-id-002",
+    "customerName": "Rohan Patel",
+    "items": [
+      {
+        "productId": "83fcff2f-188e-4895-80dd-893bc24e4c30",
+        "sku": "NK-FTW-DNK",
+        "name": "Nike Dunk Low Retro",
+        "image": "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?auto=format&fit=crop&q=80&w=800",
+        "quantity": 2,
+        "price": 115
+      },
+      {
+        "productId": "26a1ecf8-d932-4418-9faa-1f88f199e29b",
+        "sku": "NK-APP-JOG",
+        "name": "Nike Club Fleece Joggers",
+        "image": "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&q=80&w=800",
+        "quantity": 2,
+        "price": 65
+      }
+    ],
+    "paymentMethod": "stripe",
+    "paymentStatus": "paid",
+    "deliveryStatus": "delivered",
+    "prices": {
+      "subtotal": 360,
+      "shipping": 0,
+      "tax": 28.8,
+      "discount": 0,
+      "grandTotal": 388.8
+    },
+    "dates": {
+      "placed": "2026-12-14T15:17:59.691Z",
+      "shipped": "2026-12-14T21:17:59.691Z",
+      "delivered": "2026-12-15T11:17:59.691Z"
+    }
   }
 ]
