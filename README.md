@@ -4,6 +4,18 @@ An **Admin-Only D2C Inventory Control Plane** (seeded with a **Nike D2C** catalo
 
 ---
 
+## Live / Service Links & Repository Structure
+
+| Component | Path / URL | Description |
+| :--- | :--- | :--- |
+| **Admin Web App (Frontend)** | `http://localhost:5173` (`client/`) | Admin-only React UI (`/login`, `/admin`, `/agent-portal`) |
+| **Backend & Agentic JSON API** | `http://localhost:5000/api/agent` (`server/`) | Express RBAC API, Prompt Engine, Excel & Agentic JSON endpoints |
+| **MCP Server (Local Stdio)** | `mcp-server/index.js` (`mcp-server/mcp.json`) | Runs locally via stdio (no remote MCP URL needed) |
+| **Sample Spreadsheets** | [`sample-data/`](sample-data/) | Pre-built `sample_inventory.xlsx` & `sample_inventory.csv` |
+| **Architecture & RBAC Docs** | [`docs/`](docs/) | `architecture.md`, `architecture.svg`, `auth-rbac.md`, `setup-prompt.md` |
+
+---
+
 ## Tech Stack
 - **Backend (`server/`):** Node.js, Express, `jsonDb.js` (JSON collection persistence), SQLite (Sequelize analytics), JWT + `bcryptjs`, `xlsx`, `multer`
 - **Frontend (`client/`):** React 19, Vite, Tailwind CSS (`#0F172A` dark slate), Recharts, Lucide Icons, Axios

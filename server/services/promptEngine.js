@@ -189,6 +189,8 @@ const classifyIntentDeterministic = (prompt) => {
     lower.includes('chart') ||
     lower.includes('graph') ||
     lower.includes('revenue by category') ||
+    lower.includes('sales summary') ||
+    lower.includes('top selling') ||
     lower.includes('analytics') ||
     lower.includes('kpi') ||
     lower.includes('breakdown')

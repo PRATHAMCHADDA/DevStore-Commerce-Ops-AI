@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { X, Wand2, Upload, Globe, CheckCircle } from 'lucide-react';
 
-export const BrandSetupModal = ({ isOpen, onClose, currentConfig, onSuccess, showToast }) => {
+export const BrandSetupModal = ({ isOpen, onClose, currentConfig, onSuccess, onOpenAgentPortal, showToast }) => {
   const [brandName, setBrandName] = useState(currentConfig?.brandName || 'Nike D2C');
   const [storeUrl, setStoreUrl] = useState(currentConfig?.storeUrl || 'https://www.nike.com');
   const [mode, setMode] = useState('merge');
@@ -157,6 +157,18 @@ export const BrandSetupModal = ({ isOpen, onClose, currentConfig, onSuccess, sho
               <div>Manifest Endpoint: {result.agentEndpoints?.manifest}</div>
               <div>Total SKUs Live: {result.totalProducts}</div>
             </div>
+            {onOpenAgentPortal && (
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onOpenAgentPortal();
+                }}
+                className="mt-2 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold border-0 cursor-pointer"
+              >
+                Open Live Agentic Portal &rarr;
+              </button>
+            )}
           </div>
         )}
       </div>

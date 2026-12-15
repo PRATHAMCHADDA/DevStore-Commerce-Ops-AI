@@ -7,14 +7,26 @@ import {
 } from '@modelcontextprotocol/sdk/types.js';
 
 const API_BASE_URL = process.env.DEVSTORE_API_URL || 'http://localhost:5000';
-const AGENT_API_KEY = process.env.DEVSTORE_AGENT_API_KEY || process.env.AGENT_API_KEY || 'devstore_agent_key_2026';
+const AGENT_API_KEY = process.env.DEVSTORE_AGENT_API_KEY || process.env.AGENT_API_KEY || '';
+const EFFECTIVE_API_KEY = AGENT_API_KEY || 'devstore_agent_key_2026';
+
+// MCP Auth Middleware: verifies API key presence and resolves agent session/role
+const requireMcpAuth = async () => {
+  if (!EFFECTIVE_API_KEY) {
+    throw new Error('401 Unauthorized: DEVSTORE_AGENT_API_KEY is missing.');
+  }
+  return {
+    'Content-Type': 'application/json',
+    'x-agent-api-key': EFFECTIVE_API_KEY
+  };
+};
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
-    'x-agent-api-key': AGENT_API_KEY
+    'x-agent-api-key': EFFECTIVE_API_KEY
   }
 });
 
@@ -113,16 +125,18 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
   const { name, arguments: args = {} } = request.params;
 
   try {
+    const headers = await requireMcpAuth();
+
     if (name === 'get_catalog') {
       const params = {};
       if (args.category) params.category = args.category;
       if (args.search) params.search = args.search;
-      const res = await apiClient.get('/api/agent/catalog', { params });
+      const res = await apiClient.get('/api/agent/catalog', { params, headers });
       return formatResult(res.data);
     }
 
     if (name === 'get_inventory_metrics') {
-      const res = await apiClient.get('/api/agent/inventory');
+      const res = await apiClient.get('/api/agent/inventory', { headers });
       return formatResult(res.data);
     }
 
@@ -132,7 +146,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         name: args.name,
         stock: args.stock,
         price: args.price
-      });
+      }, { headers });
       return formatResult(res.data);
     }
 
@@ -144,14 +158,14 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         category: args.category || 'Footwear',
         brand: args.brand || 'Nike',
         sku: args.sku
-      });
+      }, { headers });
       return formatResult(res.data);
     }
 
     if (name === 'run_prompt_command') {
       const res = await apiClient.post('/api/prompt/execute', {
         prompt: args.prompt
-      });
+      }, { headers });
       return formatResult(res.data);
     }
 

@@ -1093,6 +1093,7 @@ export const AdminPanel = ({ initialTab }) => {
           fetchProducts();
           fetchStats();
         }}
+        onOpenAgentPortal={() => handleSelectTab('agent-portal')}
         showToast={showToast}
       />
     </div>
