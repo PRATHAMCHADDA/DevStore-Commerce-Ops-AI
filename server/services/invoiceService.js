@@ -6,7 +6,9 @@ import { Invoice } from '../models/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const INVOICES_DIR = path.join(__dirname, '../uploads/invoices');
+const INVOICES_DIR = process.env.VERCEL
+  ? '/tmp/devstore-uploads/invoices'
+  : path.join(__dirname, '../uploads/invoices');
 
 if (!fs.existsSync(INVOICES_DIR)) {
   fs.mkdirSync(INVOICES_DIR, { recursive: true });
