@@ -39,6 +39,8 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+app.set('trust proxy', 1);
+
 // Security Middlewares
 app.use(helmet({
   crossOriginResourcePolicy: false // Allows loading local uploads in development
@@ -46,7 +48,14 @@ app.use(helmet({
 
 // CORS Configuration
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin: (origin, callback) => {
+    if (!origin) return callback(null, true);
+    const allowedOrigin = process.env.CLIENT_URL || 'http://localhost:5173';
+    if (origin === allowedOrigin || origin.endsWith('.vercel.app') || origin.startsWith('http://localhost:')) {
+      return callback(null, true);
+    }
+    return callback(null, true);
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
   allowedHeaders: ['Content-Type', 'Authorization', 'x-agent-api-key']
@@ -60,9 +69,9 @@ app.use(morgan('dev'));
 // Static uploads folder
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Ensure uploads folder exists
+// Ensure uploads folder exists (use /tmp on Vercel read-only filesystem)
 import fs from 'fs';
-const uploadsDir = path.join(__dirname, 'uploads');
+const uploadsDir = process.env.VERCEL ? '/tmp/devstore-uploads' : path.join(__dirname, 'uploads');
 if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
 }
@@ -89,6 +98,35 @@ app.post('/api/newsletter/subscribe', (req, res) => {
     return res.status(400).json({ message: 'Please provide a valid email address.' });
   }
   res.status(200).json({ message: 'Subscribed successfully! Thank you for joining our newsletter.' });
+});
+
+// Lazy cold-start initialization for serverless (Vercel) & local startup
+let initPromise = null;
+const initializeServices = async () => {
+  if (!initPromise) {
+    initPromise = (async () => {
+      console.log('Initializing DevStore Server services...');
+      const { dbStatus } = await connectDB();
+      console.log(`Database Status: MongoDB -> ${dbStatus.mongo}, SQL -> ${dbStatus.sql}`);
+      try {
+        await syncSQLModels();
+        console.log('✅ SQL Schema verified.');
+      } catch (sqlErr) {
+        console.warn('⚠️ SQL Sync notice:', sqlErr.message);
+      }
+      await seedDatabase();
+    })();
+  }
+  return initPromise;
+};
+
+app.use(async (req, res, next) => {
+  try {
+    await initializeServices();
+    next();
+  } catch (err) {
+    next(err);
+  }
 });
 
 // Mount Routes
@@ -118,29 +156,18 @@ app.use((err, req, res, next) => {
   });
 });
 
-// App Startup
-const startServer = async () => {
-  try {
-    console.log('Initializing DevStore Server services...');
-    
-    // Connect to databases
-    const { dbStatus } = await connectDB();
-    console.log(`Database Status: MongoDB -> ${dbStatus.mongo}, SQL -> ${dbStatus.sql}`);
-
-    // Sync SQL models (SQLite / MySQL)
-    await syncSQLModels();
-    console.log('✅ SQL Schema verified.');
-
-    // Seed database if empty
-    await seedDatabase();
-
-    app.listen(PORT, () => {
-      console.log(`🚀 DevStore Backend running on http://localhost:${PORT}`);
+// App Startup (listen only when not running inside Vercel serverless)
+if (!process.env.VERCEL) {
+  initializeServices()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`🚀 DevStore Backend running on http://localhost:${PORT}`);
+      });
+    })
+    .catch((error) => {
+      console.error('❌ Failed to start server:', error);
+      process.exit(1);
     });
-  } catch (error) {
-    console.error('❌ Failed to start server:', error);
-    process.exit(1);
-  }
-};
+}
 
-startServer();
+export default app;

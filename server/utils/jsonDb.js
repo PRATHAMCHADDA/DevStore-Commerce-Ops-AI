@@ -5,11 +5,24 @@ import { v4 as uuidv4 } from 'uuid';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DATA_DIR = path.join(__dirname, '../data/collections');
+const BUNDLED_DATA_DIR = path.join(__dirname, '../data/collections');
+const DATA_DIR = process.env.VERCEL
+  ? '/tmp/devstore-collections'
+  : BUNDLED_DATA_DIR;
 
-// Ensure collection directory exists
+// Ensure collection directory exists (and seed /tmp from bundled collections on Vercel)
 if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
+}
+if (process.env.VERCEL && fs.existsSync(BUNDLED_DATA_DIR)) {
+  for (const file of fs.readdirSync(BUNDLED_DATA_DIR)) {
+    if (file.endsWith('.json')) {
+      const target = path.join(DATA_DIR, file);
+      if (!fs.existsSync(target)) {
+        fs.copyFileSync(path.join(BUNDLED_DATA_DIR, file), target);
+      }
+    }
+  }
 }
 
 class JsonCollection {
