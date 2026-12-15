@@ -4,13 +4,13 @@ An **Admin-Only D2C Inventory Control Plane** (seeded with a **Nike D2C** catalo
 
 ---
 
-## Live / Service Links & Repository Structure
+## Live Deployed Links & Repository Structure
 
-| Component | Path / URL | Description |
+| Component | Live URL / Path | Description |
 | :--- | :--- | :--- |
-| **Admin Web App (Frontend)** | `http://localhost:5173` (`client/`) | Admin-only React UI (`/login`, `/admin`, `/agent-portal`) |
-| **Backend & Agentic JSON API** | `http://localhost:5000/api/agent` (`server/`) | Express RBAC API, Prompt Engine, Excel & Agentic JSON endpoints |
-| **MCP Server (Local Stdio)** | `mcp-server/index.js` (`mcp-server/mcp.json`) | Runs locally via stdio (no remote MCP URL needed) |
+| **Live Admin Web App** | **https://devstore-commerce-ops-ai.vercel.app** (`client/`) | Admin-only React UI (`/login`, `/admin`, `/agent-portal`) |
+| **Live Agentic JSON Base URL** | **https://devstore-commerce-ops-ai.vercel.app/api/agent** (`server/`) | Express RBAC API, Prompt Engine, Excel & Agentic JSON endpoints |
+| **MCP Server (Local Stdio)** | `mcp-server/index.js` ([`mcp-server/mcp.json`](mcp-server/mcp.json)) | Runs locally via stdio (point `DEVSTORE_API_URL` to `https://devstore-commerce-ops-ai.vercel.app` or `http://localhost:5000`) |
 | **Sample Spreadsheets** | [`sample-data/`](sample-data/) | Pre-built `sample_inventory.xlsx` & `sample_inventory.csv` |
 | **Architecture & RBAC Docs** | [`docs/`](docs/) | `architecture.md`, `architecture.svg`, `auth-rbac.md`, `setup-prompt.md` |
 
@@ -49,8 +49,8 @@ The MCP server runs locally over stdio (no separate remote MCP URL required) and
 # Start MCP stdio server directly
 npm start --prefix mcp-server
 
-# Or inspect/test all 5 tools interactively in the browser via MCP Inspector:
-DEVSTORE_API_URL=http://localhost:5000 DEVSTORE_AGENT_API_KEY=devstore_agent_key_2026 npx @modelcontextprotocol/inspector node mcp-server/index.js
+# Or inspect/test all 5 tools interactively in the browser via MCP Inspector against the live Vercel backend:
+DEVSTORE_API_URL=https://devstore-commerce-ops-ai.vercel.app DEVSTORE_AGENT_API_KEY=devstore_agent_key_2026 npx @modelcontextprotocol/inspector node mcp-server/index.js
 ```
 
 Or point any MCP client (Claude Desktop, Cursor, Antigravity) to [`mcp-server/mcp.json`](mcp-server/mcp.json).
