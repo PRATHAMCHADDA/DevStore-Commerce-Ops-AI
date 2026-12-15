@@ -30,11 +30,25 @@ npm run dev
 - **Admin UI:** `http://localhost:5173` (root `/` redirects directly to `/login`, or `/admin` when authenticated)
 - **Backend API:** `http://localhost:5000`
 
-### 3. Run Standalone MCP Server
+### 3. Run Standalone MCP Server (Local Stdio)
+The MCP server runs locally over stdio (no separate remote MCP URL required) and authenticates against the backend via `x-agent-api-key`:
+
 ```bash
+# Start MCP stdio server directly
 npm start --prefix mcp-server
+
+# Or inspect/test all 5 tools interactively in the browser via MCP Inspector:
+DEVSTORE_API_URL=http://localhost:5000 DEVSTORE_AGENT_API_KEY=devstore_agent_key_2026 npx @modelcontextprotocol/inspector node mcp-server/index.js
 ```
-Or point your MCP client to [`mcp-server/mcp.json`](mcp-server/mcp.json).
+
+Or point any MCP client (Claude Desktop, Cursor, Antigravity) to [`mcp-server/mcp.json`](mcp-server/mcp.json).
+
+**Exposed MCP Tools (5):**
+1. `get_catalog` — Filter/fetch structured JSON products (`category`, `search`)
+2. `get_inventory_metrics` — Fetch inventory valuation, low-stock alerts, and category totals
+3. `update_stock` — Update SKU stock/price (requires `agent_operator` key; `403` for `agent_viewer`)
+4. `create_product` — Create a new D2C SKU (requires `agent_operator` key; `403` for `agent_viewer`)
+5. `run_prompt_command` — Execute natural-language inventory/dashboard commands via `/api/prompt/execute`
 
 ### 4. Automated Brand Setup CLI (Optional)
 ```bash
